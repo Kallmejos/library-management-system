@@ -13,13 +13,14 @@ enum Role {
 }
 
 model User {
-  id        String    @id @default(uuid())
-  name      String
-  email     String    @unique
-  role      Role      @default(PATRON)
-  reviews   Review[]
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(PATRON)
+  reviews      Review[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 model Genre {
@@ -36,7 +37,8 @@ model Book {
   author        String
   description   String?
   publishedYear Int?
-  isbn          String?  @unique
+  isbn          String   @unique
+  totalCopies   Int      @default(1)
   genreId       String
   genre         Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
   reviews       Review[]
@@ -45,6 +47,7 @@ model Book {
 
   @@index([genreId])
   @@index([title])
+  @@index([author])
 }
 
 model Review {
