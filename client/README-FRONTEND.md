@@ -1,15 +1,41 @@
-# Library Management System frontend
+# Library Management System — Frontend
 
-This client implements the rubric items requested: BrowserRouter, `/` and `/books/:id` routes, HomePage with shared search/genre state, BookGrid API fetching with loading/error/empty states, BookCard keyed by book id, debounced SearchBar, and BookDetail using `useParams`.
+React + Vite client for the Library Management System. It uses React Router for navigation and fetches catalog data from the NestJS API.
 
-## Run locally
+## Frontend assignment checklist
 
-1. Install Node.js if not installed.
-2. From this `client` directory, run `npm install`.
-3. Copy `.env.example` to `.env` and set `VITE_API_URL` to your backend base URL (for local NestJS, `http://localhost:3000`).
-4. Run `npm run dev` and open the Vite URL shown in the terminal.
+- [x] Responsive book listing grid with reusable `BookCard` components.
+- [x] Book detail page at `/books/:id`.
+- [x] Genre filter (loads genre IDs and labels from `GET /genres`).
+- [x] Debounced live search input (search API supports title or author).
+- [x] Loading, error, and empty-result states.
+- [ ] Stretch: sort by title or author.
+- [ ] Stretch: skeleton loading placeholders.
 
-## API shape expectation
-`GET /books` accepts `genreId`, `search`, `page`, and `limit`; the API may return either a raw array or `{ data: [...], meta: {...} }`. `GET /genres` should return an array. The genre selector currently uses the four seed genre labels from the assignment.
+> Checklist reflects the code currently packaged; stretch items are not yet implemented in this version.
 
-If the backend uses genre UUIDs rather than names for filtering, change the selector values to the corresponding IDs or extend the backend to accept genre names.
+
+## Run the client
+
+1. Install Node.js and npm.
+2. From this `client` folder run:
+   ```bash
+   npm install
+   ```
+3. Copy `.env.example` to `.env` and set the API URL:
+   ```env
+   VITE_API_URL=http://localhost:3000
+   ```
+4. Start the dev server:
+   ```bash
+   npm run dev
+   ```
+5. Open the Vite URL shown in your terminal (normally `http://localhost:5173`).
+
+## API requirements
+- `GET /genres` should return an array of `{ id, name }` genre objects.
+- `GET /books` accepts `genreId`, `search`, `page`, and `limit`. It may return a raw array or `{ data: [...] }`.
+- `GET /books/:id` returns the selected book details.
+- Search should match book title and/or author.
+
+Ensure the API is running and the response shape matches these expectations.
