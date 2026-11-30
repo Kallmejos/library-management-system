@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext.jsx';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 export default function BookDetail() {
+  const { readingList, addBook, removeBook } = useReadingList();
   const { id } = useParams();
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -33,6 +35,7 @@ export default function BookDetail() {
           <p className="detail-description">{book.description || 'No description has been added for this title yet.'}</p>
           <div className="availability"><span className="availability-dot"/><div><strong>{book.totalCopies ?? 0} copies</strong><small>Available in the library collection</small></div></div>
           {book.isbn && <p className="isbn"><strong>ISBN</strong> {book.isbn}</p>}
+          <button className="secondary-button list-toggle" onClick={() => readingList.some(item => item.id === book.id) ? removeBook(book.id) : addBook(book)}>{readingList.some(item => item.id === book.id) ? 'Remove from reading list' : 'Add to reading list'}</button>
         </div>
       </div>
     </main>

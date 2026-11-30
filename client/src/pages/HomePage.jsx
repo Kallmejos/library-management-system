@@ -9,6 +9,7 @@ export default function HomePage() {
   const [genreId, setGenreId] = useState('');
   const [genres, setGenres] = useState([]);
   const [genreError, setGenreError] = useState('');
+  const [sortBy, setSortBy] = useState('title');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -35,10 +36,10 @@ export default function HomePage() {
       <section className="library-section container">
         <div className="section-heading">
           <div><div className="eyebrow dark-eyebrow">THE COLLECTION</div><h2>Explore the library</h2></div>
-          <label className="genre-filter">Genre <select value={genreId} onChange={(e) => setGenreId(e.target.value)}><option value="">All genres</option>{genres.map((genre) => <option key={genre.id} value={genre.id}>{genre.name}</option>)}</select></label>
+          <div className="catalog-controls"><label className="genre-filter">Genre <select value={genreId} onChange={(e) => setGenreId(e.target.value)}><option value="">All genres</option>{genres.map((genre) => <option key={genre.id} value={genre.id}>{genre.name}</option>)}</select></label><label className="genre-filter">Sort by <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}><option value="title">Title (A–Z)</option><option value="author">Author (A–Z)</option></select></label></div>
         </div>
         {genreError && <p className="genre-warning">Genre filters unavailable: {genreError}</p>}
-        <BookGrid genreId={genreId} search={search} />
+        <BookGrid genreId={genreId} search={search} sortBy={sortBy} />
       </section>
     </main>
   );

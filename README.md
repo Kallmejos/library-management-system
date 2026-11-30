@@ -10,7 +10,8 @@ A library catalog application built as an academic project. The repository is or
 - Genre filtering using genre IDs supplied by the API.
 - Debounced live search by title or author.
 - Loading, error, and empty-result states.
-- **Stretch goals:** sort by title/author and skeleton-loading cards are planned; verify their implementation before marking them complete.
+- Sort control for title or author (A–Z).
+- Skeleton-loading book cards while the catalog request is pending.
 
 ### Backend (API requirements)
 The frontend expects a REST API with the following endpoints. Confirm that each endpoint is implemented in the backend before considering the full application complete.
@@ -105,7 +106,7 @@ DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
 - `GET /books/:id` returns the requested book object, optionally including its genre information.
 - Search is expected to match book titles and authors on the server.
 
-The client needs the API running and reachable for catalog and detail views.
+The client needs the API running and reachable for catalog and detail views. Search is debounced before updating the API query; sorting is applied to the returned books in the browser.
 
 
 ## Data model notes
@@ -120,3 +121,23 @@ The client needs the API running and reachable for catalog and detail views.
 
 ## Status
 This README describes the target features and local setup. Run the backend and frontend, test each feature and endpoint, and update this checklist to reflect what is verified in the working application before submitting.
+
+## State Layer, Authentication, and Space Booking
+
+The frontend includes these assignment files and features:
+
+- `client/src/context/ReadingListContext.jsx`: reducer actions `ADD_BOOK`, `REMOVE_BOOK`, and `CLEAR_LIST`; reading-list persistence in browser `localStorage`.
+- `client/src/App.jsx`: routes wrapped in `ReadingListProvider`.
+- `client/src/pages/LoginPage.jsx` and `RegisterPage.jsx`: controlled forms posting to `/auth/login` and `/auth/register`; JWT stored as `authToken`.
+- `client/src/components/ProtectedRoute.jsx`: redirects users without a saved token to `/login`.
+- `client/src/pages/SpaceBookingPage.jsx`: controlled space/date/start/end inputs and POST booking request.
+- `client/src/components/Navbar.jsx`: displays reading-list count from context.
+- Guest reading list is merged locally into the account-scoped reading list after login (based on JWT claims when available).
+
+### Additional frontend endpoints expected
+
+- `POST /auth/login` returns a JWT as `access_token`, `accessToken`, or `token`.
+- `POST /auth/register` accepts `{ name, email, password }` and may return a JWT.
+- `POST /bookings` accepts `{ space, date, startTime, endTime }` and requires `Authorization: Bearer <JWT>`.
+
+**Note:** Space booking endpoint/payload and space names are frontend assumptions because the assignment specification does not define backend booking routes or space identifiers. Align these with your API if its contract differs.

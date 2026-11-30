@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext.jsx';
+export default function Navbar(){const {readingList}=useReadingList();const signedIn=Boolean(localStorage.getItem('authToken'));return <header className="site-header"><Link className="brand" to="/" aria-label="Book Haven home"><span className="brand-mark">B</span> Book Haven</Link><nav className="navbar-links"><Link to="/">Browse library</Link><Link to="/reading-list">Reading list <span className="reading-count">{readingList.length}</span></Link>{signedIn&&<Link to="/book-space">Book a space</Link>}{signedIn?<button className="nav-action" onClick={()=>{localStorage.removeItem('authToken');window.location.reload();}}>Log out</button>:<><Link to="/login">Login</Link><Link to="/register">Register</Link></>}</nav></header>;
+}

@@ -39,3 +39,7 @@ React + Vite client for the Library Management System. It uses React Router for 
 - Search should match book title and/or author.
 
 Ensure the API is running and the response shape matches these expectations.
+
+## Stretch features
+- Sort the displayed books alphabetically by title or author.
+- Skeleton placeholder cards are displayed while the catalog is loading.

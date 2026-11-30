@@ -1,20 +1,11 @@
 import { Routes, Route, Link } from 'react-router-dom';
 import HomePage from './pages/HomePage.jsx';
 import BookDetail from './pages/BookDetail.jsx';
-
-export default function App() {
-  return (
-    <div className="app-shell">
-      <header className="site-header">
-        <Link className="brand" to="/" aria-label="Book Haven home"><span className="brand-mark">B</span> Book Haven</Link>
-        <nav><Link to="/">Browse library</Link></nav>
-      </header>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/books/:id" element={<BookDetail />} />
-        <Route path="*" element={<main className="container"><div className="state-card"><h2>Page not found</h2><Link to="/">Back to library</Link></div></main>} />
-      </Routes>
-      <footer className="site-footer">A quiet place for curious minds. <span>Book Haven Library</span></footer>
-    </div>
-  );
-}
+import LoginPage from './pages/LoginPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
+import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
+import ReadingListPage from './pages/ReadingListPage.jsx';
+import Navbar from './components/Navbar.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { ReadingListProvider } from './context/ReadingListContext.jsx';
+export default function App(){return <ReadingListProvider><div className="app-shell"><Navbar/><Routes><Route path="/" element={<HomePage/>}/><Route path="/books/:id" element={<BookDetail/>}/><Route path="/login" element={<LoginPage/>}/><Route path="/register" element={<RegisterPage/>}/><Route path="/reading-list" element={<ReadingListPage/>}/><Route path="/book-space" element={<ProtectedRoute><SpaceBookingPage/></ProtectedRoute>}/><Route path="*" element={<main className="container"><div className="state-card"><h2>Page not found</h2><Link to="/">Back to library</Link></div></main>}/></Routes><footer className="site-footer">A quiet place for curious minds. <span>Book Haven Library</span></footer></div></ReadingListProvider>}
