@@ -28,7 +28,11 @@ export class BorrowRequestsService {
   async update(id: string, dto: UpdateBorrowRequestDto) {
     const current = await this.prisma.borrowRequest.findUnique({ where: { id } });
     if (!current) throw new NotFoundException('Borrow request not found.');
-    if (dto.status === BorrowStatus.RETURNED && ![BorrowStatus.APPROVED, BorrowStatus.BORROWED].includes(current.status)) {
+    if (
+  dto.status === BorrowStatus.RETURNED &&
+  current.status !== BorrowStatus.APPROVED &&
+  current.status !== BorrowStatus.BORROWED
+) {
       throw new BadRequestException('Only approved or borrowed requests can be returned.');
     }
     const returnDate = dto.status === BorrowStatus.RETURNED ? (dto.returnDate ? new Date(dto.returnDate) : new Date()) : undefined;

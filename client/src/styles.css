@@ -19,3 +19,119 @@
 .borrow-review-list { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .75rem; }
 .borrow-review-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; border-bottom: 1px solid #e3e5dc; padding: .7rem 0; }
 .borrow-review-list li span { color: #6c776b; }
+/* Book reviews & ratings */
+.reviews-section {
+  margin-top: 3rem;
+  padding: 2rem 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.reviews-section h2 {
+  margin-bottom: 1.5rem;
+}
+
+.rating-summary {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: #f8fafc;
+  border-radius: 14px;
+}
+
+.rating-summary strong {
+  display: block;
+  font-size: 2rem;
+}
+
+.rating-stars,
+.review-stars {
+  color: #f59e0b;
+  letter-spacing: 2px;
+}
+
+.review-form-card {
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  margin-bottom: 2rem;
+}
+
+.review-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.review-form-card textarea {
+  width: 100%;
+  padding: 0.9rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+.rating-picker {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.rating-picker button {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0.1rem;
+}
+
+.star-active {
+  color: #f59e0b;
+}
+
+.star-inactive {
+  color: #d1d5db;
+}
+
+.review-card {
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.review-card p {
+  margin: 0.8rem 0;
+  line-height: 1.6;
+}
+
+.review-card small {
+  color: #6b7280;
+}
+
+.review-message {
+  padding: 0.8rem;
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+  .reviews-section {
+    padding: 1rem 0;
+  }
+
+  .review-form-card {
+    padding: 1rem;
+  }
+
+  .review-header {
+    align-items: flex-start;
+  }
+}
