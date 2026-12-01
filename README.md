@@ -60,11 +60,11 @@ library-management-system/
 2. Copy `.env.example` to `.env` and set `DATABASE_URL` to your database connection string. Keep `.env` private; never commit credentials.
 3. Generate the Prisma client:
    ```bash
-   npx prisma generate
+   npx prisma generate --config prisma7.config.ts
    ```
 4. Apply migrations. For a local database in development, use:
    ```bash
-   npx prisma migrate dev --name init
+   npx prisma migrate dev --config prisma7.config.ts --name init
    ```
    For a hosted database where `migrate dev` cannot run due to permissions, generate a migration SQL file with `prisma migrate diff` and apply it using `prisma migrate deploy`. Follow your project's Prisma 7 configuration and migration instructions.
 5. Seed sample data (if the seed script is configured):
@@ -141,3 +141,33 @@ The frontend includes these assignment files and features:
 - `POST /bookings` accepts `{ space, date, startTime, endTime }` and requires `Authorization: Bearer <JWT>`.
 
 **Note:** Space booking endpoint/payload and space names are frontend assumptions because the assignment specification does not define backend booking routes or space identifiers. Align these with your API if its contract differs.
+
+
+## Borrow requests, fines, and bookings
+
+### API routes
+| Method | Route | Access | Description |
+|---|---|---|---|
+| POST | `/borrow-requests` | Signed-in patron | Submits `bookIds` from the reading list; one request per book; default due date 14 days |
+| GET | `/borrow-requests/mine` | Signed-in patron | View own requests |
+| GET | `/borrow-requests` | Librarian | Admin list of borrowing requests |
+| PATCH | `/borrow-requests/:id` | Librarian | Status changes; `RETURNED` calculates a late fee |
+| POST | `/bookings` | Signed-in user | Create booking; overlap check for same space/date |
+| GET | `/bookings/mine` | Signed-in user | View own bookings |
+| GET | `/bookings` | Librarian | Admin booking list |
+
+Borrow-request body: `{ "bookIds": ["book-uuid"] }`; optional `dueDate` ISO date-time. The schema includes `passwordHash` (used by authentication) and `Book.totalCopies` (book inventory). The default loan period is 14 days. The default late fee is 50 currency units per day; partial days are rounded up. Update `FINE_RATE_PER_DAY` in the service if your lecturer specified a different amount.
+
+Booking body example: `{ "space": "Silent Study Room", "date": "2026-12-05", "startTime": "10:00", "endTime": "11:00" }`. Space names are stored and created as needed.
+
+### Fine calculator test
+This repository's existing test setup is Vitest, so the fine-calculator unit tests use Vitest syntax. Run: `cd api && npx vitest run src/borrow-requests/fine-calculator.spec.ts`.
+
+### Admin UI (stretch)
+Librarian links appear in the navbar for decoded JWT role `LIBRARIAN`. Pages: `/admin/borrow-requests` (approve/reject/mark borrowed/returned) and `/admin/bookings` (view reservations). API guards remain the authority for access.
+
+
+### Apply the transactional-core migration
+After updating the schema and generating the Prisma client, apply the new migration. For a hosted database, use `npm run db:migrate:deploy` from `api/` (not `migrate dev` against Render). For a local development database, use `npm run db:migrate:dev`. **Back up your database before applying migrations.**
+
+Borrow-request submission is protected at `/borrow` and uses the books in the persisted reading list. The reading list remains viewable without login, but the submission page requires a saved JWT.
