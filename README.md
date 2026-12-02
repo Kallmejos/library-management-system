@@ -1,173 +1,249 @@
-# Library Management System
+# Book Haven -- Library Management System
 
-A library catalog application built as an academic project. The repository is organized into a NestJS API (Node.js), Prisma ORM, and PostgreSQL database, with a React + Vite frontend.
+## 1. Project Overview
 
-## Features and assignment checklist
+Book Haven is a web-based Library Management System designed to simplify
+library operations and improve the experience of both library users and
+librarians.
 
-### Frontend
-- Responsive book listing grid with reusable book cards.
-- Book detail route at `/books/:id`.
-- Genre filtering using genre IDs supplied by the API.
-- Debounced live search by title or author.
-- Loading, error, and empty-result states.
-- Sort control for title or author (A–Z).
-- Skeleton-loading book cards while the catalog request is pending.
+The system allows patrons to browse books, search the catalogue, filter
+books by genre, maintain a reading list, submit borrow requests, and
+book study spaces. Librarians can manage books and oversee library
+activities through administrative features.
 
-### Backend (API requirements)
-The frontend expects a REST API with the following endpoints. Confirm that each endpoint is implemented in the backend before considering the full application complete.
+The application also includes **Book Reviews and Star Ratings** as its
+advanced feature, allowing users to share feedback and rate books.
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/genres` | List genres for the filter |
-| GET | `/books` | List books; accepts `genreId`, `search`, `page`, and `limit` |
-| GET | `/books/:id` | Fetch a book's full details |
-| POST | `/auth/register` | Register an account |
-| POST | `/auth/login` | Authenticate and return a token |
-| POST | `/genres` | Create a genre (librarian) |
-| GET | `/genres/:id` | Get one genre |
-| PATCH | `/genres/:id` | Update a genre (librarian) |
-| DELETE | `/genres/:id` | Delete a genre (librarian) |
-| POST | `/books` | Add a book (librarian) |
-| PATCH | `/books/:id` | Update a book (librarian) |
-| DELETE | `/books/:id` | Delete a book (librarian) |
+## 2. Live Application
 
-## Technology stack
-- React, Vite, React Router
-- NestJS
-- Prisma ORM 7
-- PostgreSQL
-- JavaScript / TypeScript
+-   **Frontend:** https://library-management-system-1-w30v.onrender.com
+-   **Backend API:** https://library-management-system-a3do.onrender.com
 
-## Project structure
-```text
+## 3. Main Features
+
+### Patron Features
+
+-   User registration and login.
+-   Browse the library catalogue.
+-   Search for books by title or author.
+-   Filter books by genre.
+-   View individual book details.
+-   Add books to a reading list.
+-   Submit and track book borrow requests.
+-   Book available study spaces.
+-   Submit book reviews and star ratings.
+
+### Librarian and Administrative Features
+
+-   Secure librarian access.
+-   Add new books to the catalogue.
+-   Edit existing book information.
+-   Delete books from the catalogue.
+-   Manage library records and administrative activities.
+-   Access protected administrative pages.
+
+### Advanced Feature: Book Reviews and Star Ratings
+
+The system allows users to submit reviews and give books star ratings.
+This helps other patrons make informed reading choices and encourages
+interaction within the library community.
+
+## 4. Technology Stack
+
+  Component              Technology
+  ---------------------- --------------
+  Frontend               React
+  Build Tool             Vite
+  Backend                NestJS
+  Programming Language   TypeScript
+  Database               PostgreSQL
+  ORM                    Prisma
+  Authentication         JWT
+  Password Security      bcrypt
+  Frontend Routing       React Router
+  Deployment             Render
+  Database Hosting       Neon
+
+## 5. Project Structure
+
+``` text
 library-management-system/
-├── api/       # NestJS server, Prisma schema, migrations and seed
-└── client/    # React/Vite application
+├── api/
+│   ├── prisma/
+│   │   ├── schema.prisma
+│   │   └── seed.ts
+│   └── src/
+│       ├── auth/
+│       ├── books/
+│       ├── genres/
+│       ├── bookings/
+│       ├── borrow-requests/
+│       ├── reviews/
+│       └── prisma/
+├── client/
+│   └── src/
+│       ├── components/
+│       ├── pages/
+│       └── App.jsx
+├── docs/
+│   └── screenshots/
+└── README.md
 ```
 
-## Prerequisites
-- Node.js (LTS recommended) and npm
-- PostgreSQL database (local PostgreSQL or a hosted provider such as Render)
+## 6. Installation and Setup
 
-## Setup: Backend
+### Prerequisites
 
-1. Open a terminal in `api/` and install dependencies. If this folder is an existing NestJS project, retain its package.json and install any missing packages:
-   ```bash
-   npm install
-   npm install @prisma/client@7 @prisma/adapter-pg@7 pg dotenv
-   npm install -D prisma@7 tsx @types/pg
-   ```
-2. Copy `.env.example` to `.env` and set `DATABASE_URL` to your database connection string. Keep `.env` private; never commit credentials.
-3. Generate the Prisma client:
-   ```bash
-   npx prisma generate --config prisma7.config.ts
-   ```
-4. Apply migrations. For a local database in development, use:
-   ```bash
-   npx prisma migrate dev --config prisma7.config.ts --name init
-   ```
-   For a hosted database where `migrate dev` cannot run due to permissions, generate a migration SQL file with `prisma migrate diff` and apply it using `prisma migrate deploy`. Follow your project's Prisma 7 configuration and migration instructions.
-5. Seed sample data (if the seed script is configured):
-   ```bash
-   npx prisma db seed
-   ```
-6. Start the NestJS server (the exact script depends on the existing API package.json; commonly):
-   ```bash
-   npm run start:dev
-   ```
-   The default local API URL is `http://localhost:3000`.
+Ensure you have the following installed:
 
-### Database environment variable
-Example only—replace the placeholders with your own values:
-```env
-DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+-   Node.js
+-   npm
+-   PostgreSQL database access
+-   Git
+
+### Step 1: Clone the Repository
+
+``` bash
+git clone https://github.com/Kallmejos/library-management-system.git
+cd library-management-system
 ```
 
-## Setup: Frontend
+### Step 2: Set Up the Backend
 
-1. Open another terminal in `client/`.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Copy `.env.example` to `.env` and configure the API base URL:
-   ```env
-   VITE_API_URL=http://localhost:3000
-   ```
-4. Start the Vite development server:
-   ```bash
-   npm run dev
-   ```
-5. Open the local URL printed by Vite (usually `http://localhost:5173`).
+``` bash
+cd api
+npm install
+```
 
-## Frontend API expectations
-- `GET /genres` returns an array of genres with `id` and `name` fields.
-- `GET /books?genreId=&search=&page=1&limit=24` returns a book array, or a paginated response containing a `data` array.
-- `GET /books/:id` returns the requested book object, optionally including its genre information.
-- Search is expected to match book titles and authors on the server.
+Create a `.env` file inside the `api` directory and configure:
 
-The client needs the API running and reachable for catalog and detail views. Search is debounced before updating the API query; sorting is applied to the returned books in the browser.
+``` env
+DATABASE_URL="your_postgresql_connection_string"
+JWT_SECRET="your_secret_key"
+```
 
+Generate the Prisma Client:
 
-## Data model notes
-- A `Book` belongs to a `Genre` through `genreId`, using a relational foreign key.
-- User roles are `PATRON` and `LIBRARIAN`.
-- The optional `Review` model relates a user to a book; a uniqueness constraint prevents duplicate reviews by the same user for a book.
+``` bash
+npx prisma generate --config prisma7.config.ts
+```
 
-## Security reminders
-- Never commit `api/.env` or `client/.env`.
-- Only commit example environment files containing placeholders.
-- Do not expose database passwords, JWT secrets, or other tokens in screenshots, issues, or documentation.
+If setting up a fresh development database, synchronize the schema:
 
-## Status
-This README describes the target features and local setup. Run the backend and frontend, test each feature and endpoint, and update this checklist to reflect what is verified in the working application before submitting.
+``` bash
+npx prisma db push --config prisma7.config.ts
+```
 
-## State Layer, Authentication, and Space Booking
+Start the backend development server:
 
-The frontend includes these assignment files and features:
+``` bash
+npm run start:dev
+```
 
-- `client/src/context/ReadingListContext.jsx`: reducer actions `ADD_BOOK`, `REMOVE_BOOK`, and `CLEAR_LIST`; reading-list persistence in browser `localStorage`.
-- `client/src/App.jsx`: routes wrapped in `ReadingListProvider`.
-- `client/src/pages/LoginPage.jsx` and `RegisterPage.jsx`: controlled forms posting to `/auth/login` and `/auth/register`; JWT stored as `authToken`.
-- `client/src/components/ProtectedRoute.jsx`: redirects users without a saved token to `/login`.
-- `client/src/pages/SpaceBookingPage.jsx`: controlled space/date/start/end inputs and POST booking request.
-- `client/src/components/Navbar.jsx`: displays reading-list count from context.
-- Guest reading list is merged locally into the account-scoped reading list after login (based on JWT claims when available).
+### Step 3: Set Up the Frontend
 
-### Additional frontend endpoints expected
+Open another terminal:
 
-- `POST /auth/login` returns a JWT as `access_token`, `accessToken`, or `token`.
-- `POST /auth/register` accepts `{ name, email, password }` and may return a JWT.
-- `POST /bookings` accepts `{ space, date, startTime, endTime }` and requires `Authorization: Bearer <JWT>`.
+``` bash
+cd client
+npm install
+```
 
-**Note:** Space booking endpoint/payload and space names are frontend assumptions because the assignment specification does not define backend booking routes or space identifiers. Align these with your API if its contract differs.
+Create a `.env` file inside the `client` directory:
 
+``` env
+VITE_API_URL=http://localhost:3000
+```
 
-## Borrow requests, fines, and bookings
+Start the frontend:
 
-### API routes
-| Method | Route | Access | Description |
-|---|---|---|---|
-| POST | `/borrow-requests` | Signed-in patron | Submits `bookIds` from the reading list; one request per book; default due date 14 days |
-| GET | `/borrow-requests/mine` | Signed-in patron | View own requests |
-| GET | `/borrow-requests` | Librarian | Admin list of borrowing requests |
-| PATCH | `/borrow-requests/:id` | Librarian | Status changes; `RETURNED` calculates a late fee |
-| POST | `/bookings` | Signed-in user | Create booking; overlap check for same space/date |
-| GET | `/bookings/mine` | Signed-in user | View own bookings |
-| GET | `/bookings` | Librarian | Admin booking list |
+``` bash
+npm run dev
+```
 
-Borrow-request body: `{ "bookIds": ["book-uuid"] }`; optional `dueDate` ISO date-time. The schema includes `passwordHash` (used by authentication) and `Book.totalCopies` (book inventory). The default loan period is 14 days. The default late fee is 50 currency units per day; partial days are rounded up. Update `FINE_RATE_PER_DAY` in the service if your lecturer specified a different amount.
+The frontend and backend should now be running locally.
 
-Booking body example: `{ "space": "Silent Study Room", "date": "2026-12-05", "startTime": "10:00", "endTime": "11:00" }`. Space names are stored and created as needed.
+## 7. Environment Variables
 
-### Fine calculator test
-This repository's existing test setup is Vitest, so the fine-calculator unit tests use Vitest syntax. Run: `cd api && npx vitest run src/borrow-requests/fine-calculator.spec.ts`.
+The application requires environment variables for database
+connectivity, authentication, and communication between the frontend and
+backend.
 
-### Admin UI (stretch)
-Librarian links appear in the navbar for decoded JWT role `LIBRARIAN`. Pages: `/admin/borrow-requests` (approve/reject/mark borrowed/returned) and `/admin/bookings` (view reservations). API guards remain the authority for access.
+  Variable         Location        Purpose
+  ---------------- --------------- -----------------------
+  `DATABASE_URL`   `api/.env`      PostgreSQL connection
+  `JWT_SECRET`     `api/.env`      JWT authentication
+  `VITE_API_URL`   `client/.env`   Backend API address
 
+**Important:** Never upload actual passwords, database connection
+strings, or secret keys to GitHub.
 
-### Apply the transactional-core migration
-After updating the schema and generating the Prisma client, apply the new migration. For a hosted database, use `npm run db:migrate:deploy` from `api/` (not `migrate dev` against Render). For a local development database, use `npm run db:migrate:dev`. **Back up your database before applying migrations.**
+## 8. Database and Seed Data
 
-Borrow-request submission is protected at `/borrow` and uses the books in the persisted reading list. The reading list remains viewable without login, but the submission page requires a saved JWT.
+The application uses PostgreSQL for persistent storage and Prisma ORM
+for database operations.
+
+The database contains records for users, books, genres, reviews, borrow
+requests, and study-space bookings.
+
+The Prisma seed file provides sample genres and books for initial
+development and testing.
+
+## 9. Authentication and Security
+
+The system implements:
+
+-   User authentication using JSON Web Tokens (JWT).
+-   Password hashing using bcrypt.
+-   Role-based access control.
+-   Protected administrative routes.
+-   Separate patron and librarian permissions.
+
+These measures help protect user accounts and restrict administrative
+operations to authorized users.
+
+## 10. Screenshots
+
+The following screenshots demonstrate the main features of Book Haven.
+The image files are stored in `docs/screenshots/`.
+
+### Homepage
+
+![Homepage](docs/screenshots/homepage.png)
+
+### Book Details
+
+![Book Details](docs/screenshots/book-details.png)
+
+### Reviews and Star Ratings
+
+![Reviews](docs/screenshots/reviews.png)
+
+### Study-Space Booking
+
+![Booking](docs/screenshots/booking.png)
+
+### Librarian Dashboard
+
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+## 11. Deployment
+
+The application is deployed using Render.
+
+-   The React frontend is hosted as a Render Static Site.
+-   The NestJS backend is hosted as a Render Web Service.
+-   PostgreSQL is hosted using Neon.
+
+The live application links are provided in Section 2.
+
+## 12. Repository
+
+GitHub Repository:
+https://github.com/Kallmejos/library-management-system
+
+------------------------------------------------------------------------
+
+**Project:** Book Haven -- Library Management System\
+**Developer:** Abraham Josiah Joseph\
+**Institution:** University of Nairobi
